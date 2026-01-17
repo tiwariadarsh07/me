@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Case Study</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Load Configuration Data -->
+    <script src="data.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="case-study-nav">
+            <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+        </nav>
+
+        <!-- Dynamic Content Container -->
+        <main id="case-study-root" style="opacity: 0; transition: opacity 0.5s;">
+
+            <header class="cs-hero">
+                <h1 id="cs-title">Loading Title...</h1>
+                <p class="text-subtle" id="cs-summary">Loading Summary...</p>
+
+                <div class="cs-meta" id="cs-meta-container">
+                    <!-- Populated via JS -->
+                </div>
+            </header>
+
+            <div class="cs-content" id="cs-content-body">
+                <!-- Sections populated via JS -->
+            </div>
+
+            <footer>
+                <div style="margin-top: var(--spacing-xl); text-align: center;">
+                    <a href="index.html" class="back-link">Explore More Work</a>
+                </div>
+            </footer>
+        </main>
+
+        <!-- 404 / Error State -->
+        <div id="error-message" style="display:none; text-align:center; padding: 100px 0;">
+            <h2>Project Not Found</h2>
+            <p>Please check the URL or go back home.</p>
+            <a href="index.html" class="btn-primary">Go Home</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Get Project ID from URL parameter (e.g. ?id=magicpin)
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('id');
+
+            // 2. Find Project in DATA
+            const project = DATA.projects.find(p => p.id === projectId);
+
+            if (!project) {
+                document.getElementById('error-message').style.display = 'block';
+                return;
+            }
+
+            // 3. Apply Theme (magicpin/zomato colors)
+            if (project.theme) {
+                document.body.classList.add(`theme-${project.theme}`);
+            }
+
+            // 4. Populate Hero
+            document.getElementById('cs-title').textContent = project.title;
+            document.getElementById('cs-summary').textContent = project.summary;
+
+            // 5. Populate Meta Grid
+            const metaContainer = document.getElementById('cs-meta-container');
+            if (project.content.meta) {
+                project.content.meta.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'cs-meta-item';
+                    div.innerHTML = `<strong>${item.label}</strong><span>${item.value}</span>`;
+                    metaContainer.appendChild(div);
+                });
+            }
+
+            // 6. Populate Sections
+            const contentBody = document.getElementById('cs-content-body');
+            if (project.content.sections) {
+                project.content.sections.forEach(sec => {
+                    const sectionEl = document.createElement('section');
+                    sectionEl.innerHTML = `
+                        <h2>${sec.heading}</h2>
+                        <div class="cs-text-block">${sec.body}</div>
+                    `;
+                    contentBody.appendChild(sectionEl);
+                });
+            }
+
+            // Show content
+            document.getElementById('case-study-root').style.opacity = '1';
+        });
+    </script>
+</body>
+
+</html>

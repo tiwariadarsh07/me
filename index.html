@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adarsh Tiwari - Product Portfolio</title>
+    <!-- Fonts -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="data.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#about" class="nav-item">Home</a>
+            <a href="#experience" class="nav-item">Experience</a>
+            <a href="#projects" class="nav-item">Projects</a>
+            <a href="#skills" class="nav-item">Skills</a>
+            <a href="#footer" class="nav-item">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Banner / Hero -->
+    <section id="about" class="banner-section">
+        <img src="" alt="Adarsh Tiwari" class="banner-img" id="hero-img">
+        <h1 id="hero-name">Adarsh Tiwari</h1>
+        <div class="banner-role" id="hero-role">Loading...</div>
+        <p class="banner-intro" id="hero-intro">Loading...</p>
+        <a href="#" id="hero-resume" class="btn-primary" target="_blank">Download Resume</a>
+    </section>
+
+    <div class="container">
+        <!-- Experience with Parallel Metrics -->
+        <section id="experience" class="section">
+            <h2>Experience</h2>
+            <div id="experience-container">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <h2>Projects</h2>
+            <div class="projects-scroll-container">
+                <div class="projects-track" id="projects-track">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tools -->
+        <section id="skills" class="section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+                <div>
+                    <h3>Skills</h3>
+                    <div id="skills-list" class="skills-grid"></div>
+                </div>
+                <div>
+                    <h3>Tools</h3>
+                    <div id="tools-list" class="skills-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certs -->
+        <section id="education" class="section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <div>
+                    <h2>Education</h2>
+                    <div id="education-list"></div>
+                </div>
+                <div>
+                    <h2>Certifications</h2>
+                    <div id="certs-list" class="certs-grid"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer with Socials -->
+    <footer id="footer">
+        <div class="container">
+            <h3>Get in Touch</h3>
+            <p style="color: var(--color-text-secondary); margin-bottom: 30px;">
+                Ready to solve the next big problem?
+            </p>
+            <div class="footer-links" id="footer-socials">
+                <!-- Socials -->
+            </div>
+            <a href="#" id="footer-email"
+                style="font-size: 1.2rem; color: var(--color-text-primary); border-bottom: 1px solid var(--color-text-tertiary);"></a>
+            <p style="margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 Adarsh Tiwari. Crafted with
+                Passion.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Profile
+            document.getElementById('hero-img').src = DATA.profile.photoUrl;
+            document.getElementById('hero-name').textContent = DATA.profile.name;
+            document.getElementById('hero-role').textContent = DATA.profile.role;
+            document.getElementById('hero-intro').innerHTML = DATA.profile.intro.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            document.getElementById('hero-resume').href = DATA.profile.resumeUrl;
+            document.getElementById('footer-email').textContent = DATA.profile.email;
+            document.getElementById('footer-email').href = "mailto:" + DATA.profile.email;
+
+            // Socials (Footer)
+            const footerSocials = document.getElementById('footer-socials');
+            DATA.profile.socials.forEach(s => {
+                const a = document.createElement('a');
+                a.href = s.url;
+                a.className = 'social-icon';
+                a.innerHTML = s.icon;
+                a.target = "_blank";
+                footerSocials.appendChild(a);
+            });
+
+            // Experience Renderer (New Sliding Card Structure)
+            const expContainer = document.getElementById('experience-container');
+            expContainer.className = 'experience-list'; // Add class for styling
+
+            DATA.experience.forEach(exp => {
+                const row = document.createElement('div');
+                row.className = 'exp-row';
+                row.setAttribute('data-company', exp.id);
+
+                // Metrics HTML
+                const metricsHtml = exp.metrics.map(m => `
+                    <div class="slide-metric">
+                        <span class="slide-val">${m.val}</span>
+                        <span class="slide-lbl">${m.label}</span>
+                    </div>
+                `).join('');
+
+                // Achievements List for Tags/Bullets
+                // Display only first 2-3 highlights in main view as tags, rest can be in slider or just focus on slider metrics
+                const tagsHtml = exp.achievements.slice(0, 3).map(a => `<li>${a}</li>`).join('');
+
+                row.innerHTML = `
+                    <div class="exp-card-full">
+                        <div class="exp-main">
+                            <div class="exp-role">${exp.role}</div>
+                            <div class="exp-company">${exp.company}</div>
+                            <div class="exp-period">${exp.period}</div>
+                            <p class="exp-desc">${exp.description}</p>
+                            <!-- Visual indicator for hover -->
+                            <div style="font-size: 0.8rem; color: var(--color-text-tertiary); margin-top: 20px;">
+                                &rarr; Hover to see key metrics
+                            </div>
+                        </div>
+                        
+                        <!-- Sliding Panel -->
+                        <div class="exp-slider">
+                            <h4 style="font-size: 0.9rem; text-transform: uppercase; margin-bottom: 20px; color: var(--color-text-tertiary);">Impact & Metrics</h4>
+                            <div class="metric-grid">
+                                ${metricsHtml}
+                            </div>
+                            <ul style="margin-top: 20px; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.5; list-style: disc; padding-left: 20px;">
+                                ${exp.achievements.map(a => `<li>${a}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                expContainer.appendChild(row);
+            });
+
+            // Projects
+            const projTrack = document.getElementById('projects-track');
+            DATA.projects.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'project-card-square';
+                card.innerHTML = `
+                    <div>
+                        <h3 style="font-size: 1.4rem;">${p.title}</h3>
+                        <div style="color: var(--accent-default); font-size: 0.9rem; margin-bottom: 15px;">${p.role}</div>
+                        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">${p.summary}</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <a href="project.html?id=${p.id}" class="btn-primary" style="padding: 10px 20px; font-size: 0.8rem; background: var(--color-text-primary); color: #000;">View Case Study</a>
+                         <a href="${p.pptUrl}" target="_blank" style="padding: 10px 20px; font-size: 0.8rem; border: 1px solid #555; border-radius: 50px; color: #aaa;">PPT</a>
+                    </div>
+                `;
+                projTrack.appendChild(card);
+            });
+
+            // Skills
+            const renderSkills = (id, list) => {
+                const div = document.getElementById(id);
+                list.forEach(s => {
+                    const pill = document.createElement('span');
+                    pill.className = 'skill-pill';
+                    pill.textContent = s;
+                    div.appendChild(pill);
+                });
+            }
+            renderSkills('skills-list', [...DATA.skills.product, ...DATA.skills.technical]);
+            renderSkills('tools-list', DATA.tools);
+
+            // Education
+            const eduList = document.getElementById('education-list');
+            DATA.education.forEach(e => {
+                const div = document.createElement('div');
+                div.style.marginBottom = "30px";
+                div.innerHTML = `
+                    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 5px;">${e.school}</div>
+                    <div style="color: var(--color-text-secondary); font-size: 1rem;">${e.degree}</div>
+                    <div style="font-family: monospace; opacity: 0.6;">${e.year}</div>
+                `;
+                eduList.appendChild(div);
+            });
+
+            // Certs
+            const certList = document.getElementById('certs-list');
+            DATA.certifications.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'cert-card';
+                card.innerHTML = `
+                    <div class="cert-icon">${c.icon}</div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 0.95rem;">${c.name}</div>
+                        <div style="font-size: 0.85rem; opacity: 0.6;">${c.issuer}</div>
+                    </div>
+                `;
+                certList.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>

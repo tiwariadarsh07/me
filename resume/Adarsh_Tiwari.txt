@@ -1,0 +1,68 @@
+Senior Associate (Product & Growth) - Founder’s Team | magicpin, Gurugram May’22 - Feb’25
+Responsibilities:
+Managed and optimized the QSR offline category P&L growth by driving pricing strategies, user acquisition, transaction volume, user
+engagement, and merchant activation.
+Initiated and scaled a new revenue channel with an item-level voucher system, developing it from scratch to achieve a daily incremental
+revenue of ₹1L while preventing cannibalization of existing revenue streams.
+Streamlined and automated the merchant onboarding product, defining product roadmaps, and collaborating with cross-functional teams to
+develop an enhanced onboarding product.
+Developed and implemented Merchant Reliability Score, reducing churn rates by indexing less reliable merchants' visibility to power users
+and enhancing overall user satisfaction.
+Led analytics and automated recovery for the ad sales prototype, analyzing performance data to identify improvement areas and implement
+optimization strategies.
+Achievements:
+Doubled user acquisition rate for the QSR offline category, increasing monthly new users from 20K to 40K+ by implementing the Level Up
+program, cross-category initiatives, and item-level vouchers.
+Drove a 40% revenue increase, growing from ₹2.5 Cr in July’24 to ₹3.5 Cr in Dec’2024, achieved through upselling, post-transaction offers,
+and competitive price benchmarking, with a 3% reduction in B2R from 12% to 9%.
+Boosted merchant activation rates, increasing the rolling 30-day transacting pool from 37.9% to 62.7%.
+Reduced denial rates from 1.5% to 0.9% by implementing a reliability score logic on search, reducing churn rate for the new and resurrecting
+users, and enhancing overall user experience.
+Increased Daily Active Users (DAU) of the merchant app by 32%, leveraging new feature developments such as ad sales integration, wallet
+functionality, and catalog updates.
+Achieved ₹1.1 Cr in ad sales revenue with an 80% cash recovery rate, positioning ad sales as a core monetization driver for the platform.
+EDUCATION
+SKILLS
+PROJECTS
+ADARSH TIWARI
+Analyst | Product & Growth | Eternal (Zomato), Gurugram
++91-8700225966
+Senior Product/Growth Analyst with 3+ years of experience in category management, product development, & analytics. Skilled in driving
+revenue growth, user acquisition, and engagement through data-driven strategies and innovative product solutions. Proficient in SQL, Python,
+Tableau, & product road-mapping, with a proven track record.
+adarshtiwari.220700@gmail.com https://www.linkedin.com/in/adarsh-tiwari-337981155/ New Delhi, India
+PROFESSIONAL EXPERIENCE
+SUMMARY
+Process Data Engineer - Intern | DRL | Vizag, Andhra Pradesh July’21 - Dec’21
+Responsibilities:
+Title: To study the leaching of Nickel(Ni) in FCA with deterioration of Hastelloy reactor in the presence of Ferric Chloride Hexahydrate
+solution(FeCl₃.6 H₂O).
+Achievements:
+Achieved Nickel content within desired limits(<1.8 ppm) in final API.
+Delhi Technological University(DTU) | New Delhi Jul’18 - June’22
+Bachelors in Chemical Engineering
+Kendriya Vidyalaya, RK Puram - Sec 08 | New Delhi Jul’17 - June’18
+Senior Secondary PCM(CS)
+Technical Skills: Python, SQL, Pandas, Numpy, Machine Learning, Deep Learning, Tensorflow, Excel, Git & Git-Hub, Bitbucket, Postman
+API, Putty, PySpark, Data visualization (Looker, Tableau, Power BI), Google Cloud Platform (GCP)
+Product & Category Management Skills: Wireframing & Mock-Ups, UI/UX, Product Strategy, Communication, Product Roadmapping, Jira,
+Figma, Canva, User behavior, P&L management, Funnel Optimization, pricing optimization, Merchandising, A/B testing, Market research
+Store-Image Classsification | magicpin, New Delhi Nov’23 - Dec’24
+Curated a diverse dataset of restaurant images, classifying them into 3 categories: ambiance, food, and catalog.
+Trained a CNN with Data argumentation, achieving a training accuracy of 92.18% and validation accuracy of 91.67%.
+Exploring Transfer learning, Hyperparameter tuning, and regularization techniques to enhance model accuracy and robustness.
+Australian Weather Prediction | DTU, Delhi Feb’22 - Mar’22
+Preprocessed time series data, utilizing techniques like feature scaling, imputation, and encoding for model-ready training.
+Deployed a Decision Tree Classifier, with 99% training accuracy but 79% validation accuracy, indicating overfitting.
+Optimized Decision Tree hyperparameters to significantly reduce overfitting and improve validation accuracy to 85%.
+Business Analyst - Central Strategy (Logistics) | Eternal (Zomato), Gurugram Mar’25 - Present
+Responsibilities:
+Led end-to-end analytics for the Resurrection Charter, diving deep into user behavior using cohort analysis across dimensions such as app
+opens, compliance, lifecycle (LTO), and engagement patterns.
+Led the analytics for in-app banner notifications, optimizing communnication relevance and funnel performance to drive improvements in
+reactivation conversion rates.
+Achievements:
+Resurrected 40K+ delivery partners (~12.1% active), including 19.6K on Mother’s Day alone, contributing 2.25 L orders (6.2% OV).
+Drove 1M+ orders on Mother’s Day 2025, with 5.82% OV from 3W+ resurrected users in Week 19, surpassing NYE performance.
+Shravan Kumari, Senior Secondary School | Rewa, M.P. Jul’15 - June’16
+High School
